@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Física Experimental - Módulo de Young</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        .page {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 18pt;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        h2 {
+            font-size: 14pt;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 5px;
+        }
+        h3 {
+            font-size: 12pt;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table, th, td {
+            border: 1px solid #000;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .equation {
+            text-align: center;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px solid #666;
+            width: 80px;
+            text-align: center;
+            background: transparent;
+        }
+        .input-wide {
+            width: 150px;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        .conclusion-box {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #333;
+            margin: 20px 0;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .page {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Relatório de Física Experimental<br>
+        Determinação do Módulo de Flexão (Módulo de Young) de uma Haste de Aço</h1>
+        
+        <div class="header-info">
+            <strong>Aluno:</strong> <input type="text" class="input-wide" placeholder="Seu Nome"> 
+            <strong>Matrícula:</strong> <input type="text" placeholder="Matrícula"><br>
+            <strong>Turma:</strong> <input type="text" placeholder="Turma"> 
+            <strong>Data:</strong> <input type="text" placeholder="__/__/____"><br>
+            <strong>Professor:</strong> <input type="text" class="input-wide" placeholder="Nome do Professor"><br>
+            <strong>Disciplina:</strong> Física Experimental
+        </div>
+
+        <h2>1. OBJETIVO</h2>
+        <p>Determinar experimentalmente o módulo de Young (módulo de flexão) de uma haste de aço através da análise da relação entre a flexão produzida e o comprimento da haste sob ação de uma força constante.</p>
+
+        <h2>2. INTRODUÇÃO TEÓRICA</h2>
+        <p>Quando uma haste presa por uma extremidade é submetida a uma força perpendicular ao seu eixo longitudinal, ela sofre uma deformação denominada flexão. No regime elástico, essa deformação obedece à Lei de Hooke, sendo diretamente proporcional à força aplicada:</p>
+        
+        <div class="equation">F = k<sub>f</sub> · y &nbsp;&nbsp;&nbsp; (Equação 1)</div>
+        
+        <p>onde <em>F</em> é o módulo da força aplicada, <em>y</em> é a flexão produzida e <em>k<sub>f</sub></em> é a constante de flexão da haste.</p>
+        
+        <p>A constante de flexão depende das propriedades geométricas da haste e do material que a constitui, sendo expressa por:</p>
+        
+        <div class="equation">k<sub>f</sub> = (E·ℓ·e³) / (4x³) &nbsp;&nbsp;&nbsp; (Equação 2)</div>
+        
+        <p>onde:</p>
+        <ul>
+            <li><em>E</em> = módulo de Young do material (N/m²)</li>
+            <li><em>ℓ</em> = largura da haste (m)</li>
+            <li><em>e</em> = espessura da haste (m)</li>
+            <li><em>x</em> = comprimento da haste desde o ponto fixo até o ponto de aplicação da força (m)</li>
+        </ul>
+        
+        <p>Combinando as equações (1) e (2), obtemos a relação fundamental do experimento:</p>
+        
+        <div class="equation">y = K·x³ &nbsp;&nbsp;&nbsp; (Equação 3)</div>
+        
+        <p>onde <em>K = 4F / (E·ℓ·e³)</em> é uma constante que depende da força aplicada e das características do material.</p>
+        
+        <p>Esta relação cúbica entre a flexão e o comprimento permite determinar o módulo de Young através de uma linearização: ao plotar <em>y</em> versus <em>x³</em>, obtemos uma reta cuja inclinação está relacionada com <em>E</em>.</p>
+        
+        <p>O módulo de Young é uma propriedade intrínseca do material que quantifica sua rigidez, ou seja, sua resistência à deformação elástica. Para o aço, o valor típico é <strong>E = (1,9 ± 0,2) × 10¹¹ N/m²</strong>.</p>
+
+        <h2>3. MATERIAL UTILIZADO</h2>
+        <ul>
+            <li>Haste de aço</li>
+            <li>Suporte com sistema de fixação ajustável</li>
+            <li>Objeto de massa conhecida: m = <input type="text" placeholder="___"> g</li>
+            <li>Régua milimetrada horizontal (para medir comprimento x)</li>
+            <li>Régua milimetrada vertical (para medir flexão y)</li>
+            <li>Paquímetro (para medir dimensões da haste)</li>
+        </ul>
+
+        <h2>4. PROCEDIMENTO EXPERIMENTAL</h2>
+        
+        <h3>4.1 Preparação do Sistema</h3>
+        <ul>
+            <li>Mediu-se as dimensões da haste de aço com o paquímetro:
+                <ul>
+                    <li>Largura (ℓ): <input type="text" placeholder="___"> mm</li>
+                    <li>Espessura (e): <input type="text" placeholder="___"> mm</li>
+                </ul>
+            </li>
+            <li>Fixou-se firmemente uma extremidade da haste no suporte, garantindo que ela ficasse na horizontal.</li>
+            <li>Posicionou-se a régua vertical próxima à extremidade livre da haste para medir a flexão.</li>
+            <li>Anexou-se o objeto de massa conhecida na extremidade livre da haste.</li>
+        </ul>
+
+        <h3>4.2 Coleta de Dados</h3>
+        <ul>
+            <li>Ajustou-se o comprimento efetivo da haste (x) movendo o ponto de fixação no suporte.</li>
+            <li>Para cada comprimento x estabelecido, mediu-se a flexão vertical y produzida pela força peso do objeto.</li>
+            <li>Repetiu-se o procedimento para diversos valores de comprimento, variando aproximadamente entre 10 cm e 30 cm.</li>
+            <li>Registrou-se cuidadosamente todas as medições na tabela de dados.</li>
+        </ul>
+
+        <h3>4.3 Observações Importantes</h3>
+        <ul>
+            <li>A força aplicada foi mantida constante durante todo o experimento: F = m·g = <input type="text" placeholder="___"> N</li>
+            <li>Considerou-se g = 9,81 m/s²</li>
+            <li>As medições foram realizadas com cuidado para minimizar erros de paralaxe</li>
+            <li>Verificou-se que a haste retornava à posição original após cada medição, confirmando a deformação no regime elástico</li>
+        </ul>
+
+        <h2>5. DADOS EXPERIMENTAIS</h2>
+        
+        <h3>5.1 Parâmetros do Sistema</h3>
+        <table>
+            <tr>
+                <th>Grandeza</th>
+                <th>Símbolo</th>
+                <th>Valor</th>
+                <th>Unidade</th>
+            </tr>
+            <tr>
+                <td>Massa do objeto</td>
+                <td>m</td>
+                <td><input type="text"></td>
+                <td>g</td>
+            </tr>
+            <tr>
+                <td>Aceleração da gravidade</td>
+                <td>g</td>
+                <td>9,81</td>
+                <td>m/s²</td>
+            </tr>
+            <tr>
+                <td>Força aplicada</td>
+                <td>F</td>
+                <td><input type="text"></td>
+                <td>N</td>
+            </tr>
+            <tr>
+                <td>Largura da haste</td>
+                <td>ℓ</td>
+                <td><input type="text"></td>
+                <td>mm</td>
+            </tr>
+            <tr>
+                <td>Espessura da haste</td>
+                <td>e</td>
+                <td><input type="text"></td>
+                <td>mm</td>
+            </tr>
+        </table>
+
+        <h3>5.2 Medições de Flexão</h3>
+        <table>
+            <tr>
+                <th>Medição</th>
+                <th>Comprimento x (cm)</th>
+                <th>Flexão y (mm)</th>
+                <th>x³ (m³)</th>
+                <th>y (m)</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+        </table>
+
+        <h2>6. ANÁLISE DOS DADOS</h2>
+        
+        <h3>6.1 Linearização</h3>
+        <p>De acordo com a Equação 3, a relação entre y e x é cúbica. Para linearizar esta relação e aplicar regressão linear, plotamos y versus x³.</p>
+        <p>A equação linearizada tem a forma:</p>
+        <div class="equation">y = K·x³</div>
+        <p>onde K é o coeficiente angular da reta que passa pela origem.</p>
+
+        <h3>6.2 Regressão Linear</h3>
+        <p>Aplicando o método dos mínimos quadrados aos dados linearizados (y vs x³), obtemos:</p>
+        <ul>
+            <li>Coeficiente angular K = <input type="text" placeholder="___"> ± <input type="text" placeholder="___"> m⁻²</li>
+            <li>Coeficiente de determinação R² = <input type="text" placeholder="___"></li>
+        </ul>
+        <p>O valor de R² próximo a 1 indica excelente ajuste linear, validando o modelo teórico.</p>
+
+        <h3>6.3 Cálculo do Módulo de Young</h3>
+        <p>A partir da relação K = 4F / (E·ℓ·e³), isolamos o módulo de Young:</p>
+        <div class="equation">E = 4F / (K·ℓ·e³)</div>
+        
+        <p>Substituindo os valores experimentais:</p>
+        <ul>
+            <li>F = <input type="text" placeholder="___"> N</li>
+            <li>K = <input type="text" placeholder="___"> m⁻²</li>
+            <li>ℓ = <input type="text" placeholder="___"> m</li>
+            <li>e = <input type="text" placeholder="___"> m</li>
+        </ul>
+        
+        <p>Obtemos:</p>
+        <div class="equation">E<sub>experimental</sub> = <input type="text" placeholder="___"> × 10¹¹ N/m²</div>
+
+        <h3>6.4 Propagação de Incertezas</h3>
+        <p>A incerteza no módulo de Young é calculada considerando a propagação das incertezas das grandezas medidas. A principal contribuição vem da incerteza em K, obtida da regressão linear:</p>
+        <p>ΔE = <input type="text" placeholder="___"> × 10¹¹ N/m²</p>
+        
+        <p>Portanto, o resultado final é:</p>
+        <div class="equation"><strong>E = (<input type="text" placeholder="___"> ± <input type="text" placeholder="___">) × 10¹¹ N/m²</strong></div>
+
+        <h2>7. RESULTADOS E DISCUSSÃO</h2>
+        
+        <h3>7.1 Resultado Obtido</h3>
+        <p>O valor experimental obtido para o módulo de Young da haste de aço foi:</p>
+        <div class="equation">E<sub>experimental</sub> = (<input type="text" placeholder="___"> ± <input type="text" placeholder="___">) × 10¹¹ N/m²</div>
+
+        <h3>7.2 Comparação com Valor Teórico</h3>
+        <p>O valor médio de referência para o aço é:</p>
+        <div class="equation">E<sub>teórico</sub> = (1,9 ± 0,2) × 10¹¹ N/m²</div>
+        <p>Desvio percentual: |E<sub>experimental</sub> - E<sub>teórico</sub>| / E<sub>teórico</sub> × 100% = <input type="text" placeholder="___">%</p>
+
+        <h3>7.3 Análise Crítica</h3>
+        <p><strong>Compatibilidade dos Resultados:</strong></p>
+        <p>[Discuta se o valor experimental está dentro da faixa de incerteza do valor teórico. Se estiverem compatíveis, os resultados confirmam a teoria. Se não, analise possíveis causas.]</p>
+
+        <p><strong>Justificativa para o Alto Valor de ΔE:</strong></p>
+        <p>A incerteza relativamente alta no módulo de Young pode ser atribuída a diversos fatores:</p>
+        <ul>
+            <li><strong>Sensibilidade à espessura:</strong> O termo e³ na equação amplifica muito qualquer erro na medição da espessura. Uma pequena incerteza em e resulta em grande incerteza em E.</li>
+            <li><strong>Imprecisão nas medições de flexão:</strong> Para comprimentos pequenos, a flexão y é muito pequena, dificultando a medição precisa e introduzindo erros relativos maiores.</li>
+            <li><strong>Propagação de incertezas:</strong> Como E depende inversamente de K, e K é determinado por regressão linear de diversos pontos experimentais, as incertezas se acumulam.</li>
+            <li><strong>Efeitos não ideais:</strong> Possíveis folgas no sistema de fixação, vibrações ambientais e deformações plásticas residuais podem ter afetado as medições.</li>
+            <li><strong>Variabilidade do material:</strong> O aço não é perfeitamente homogêneo, e tratamentos térmicos ou composição química podem afetar localmente o módulo de Young.</li>
+        </ul>
+
+        <h3>7.4 Qualidade do Ajuste</h3>
+        <p>O coeficiente R² = <input type="text" placeholder="___"> indica [excelente/bom/razoável] ajuste dos dados ao modelo teórico, validando a aplicabilidade da Lei de Hooke no regime elástico estudado.</p>
+
+        <h2>8. CONCLUSÃO</h2>
+        <div class="conclusion-box">
+            <p>O experimento permitiu determinar o módulo de Young do aço através da análise da flexão de uma haste sob força constante. O valor obtido, E = (<input type="text" placeholder="___"> ± <input type="text" placeholder="___">) × 10¹¹ N/m², [concordou/apresentou desvio] com o valor de referência para o aço.</p>
+            
+            <p>A relação cúbica entre a flexão e o comprimento da haste (y ∝ x³) foi confirmada experimentalmente, como evidenciado pelo [alto/adequado] coeficiente de determinação R². Este resultado valida a aplicação da teoria de flexão de vigas no regime elástico.</p>
+            
+            <p>A incerteza relativamente alta no resultado reflete principalmente a sensibilidade do método à precisão nas medições das dimensões da haste, especialmente sua espessura, que aparece elevada ao cubo na equação. Apesar disso, o experimento demonstrou com sucesso os princípios fundamentais da elasticidade e da deformação de materiais sob tensão mecânica.</p>
+            
+            <p>Este tipo de análise é fundamental em engenharia para a seleção de materiais e dimensionamento de estruturas que estarão sujeitas a esforços de flexão.</p>
+        </div>
+
+        <h2>APÊNDICE A - GRÁFICOS</h2>
+        <p><strong>Gráfico 1:</strong> Flexão y versus Comprimento x</p>
+        <p>[Inserir gráfico mostrando a relação não-linear entre y e x]</p>
+        
+        <p><strong>Gráfico 2:</strong> Flexão y versus x³ (Linearização)</p>
+        <p>[Inserir gráfico linearizado com a reta de regressão]</p>
+        <ul>
+            <li>Eixo X: x³ (m³)</li>
+            <li>Eixo Y: y (m)</li>
+            <li>Incluir equação da reta e R²</li>
+        </ul>
+
+        <h2>APÊNDICE B - CÁLCULOS DETALHADOS</h2>
+        <p><strong>Exemplo de Cálculo de x³:</strong></p>
+        <p>Para x = 15,0 cm = 0,150 m</p>
+        <p>x³ = (0,150)³ = 3,375 × 10⁻³ m³</p>
+        
+        <p><strong>Cálculo da Força:</strong></p>
+        <p>F = m × g = <input type="text" placeholder="___"> × 10⁻³ kg × 9,81 m/s² = <input type="text" placeholder="___"> N</p>
+        
+        <p><strong>Cálculo do Módulo de Young:</strong></p>
+        <p>E = 4F / (K·ℓ·e³)</p>
+        <p>E = 4 × <input type="text" placeholder="___"> / (<input type="text" placeholder="___"> × <input type="text" placeholder="___"> × (<input type="text" placeholder="___">)³)</p>
+        <p>E = <input type="text" placeholder="___"> N/m²</p>
+    </div>
+</body>
+</html>
